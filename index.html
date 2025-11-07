@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etieno Hairdressing Salon</title>
+  <style>
+    :root {
+      --blue: #007bff;
+      --gray: #f2f2f2;
+      --dark-gray: #444;
+      --white: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--gray);
+      color: var(--dark-gray);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--gray);
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: url(https://antdisplay.com/pub/media/Blog/salon_shop_4.jpg);
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      color: palevioletred;
+      margin-bottom: 1rem;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: palevioletred;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Services */
+    .services {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .services h2 {
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+    }
+
+    .service h3 {
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+    .service img{
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: 0.3s; 
+    }
+
+    /* Gallery */
+    .gallery {
+      padding: 3rem 2rem;
+      background: var(--white);
+    }
+
+    .gallery h2 {
+      text-align: center;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .gallery-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-images img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .gallery-images img:hover {
+      transform: scale(1.05);
+    }
+
+    /* About */
+    .about {
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      background: var(--gray);
+    }
+
+    .about img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 10px;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h2 {
+      color: var(--blue);
+      margin-bottom: 1rem;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 3rem 2rem;
+      background: var(--white);
+    }
+
+    .contact h2 {
+      text-align: center;
+      color: var(--blue);
+      margin-bottom: 1rem;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, textarea {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--blue);
+      color: var(--white);
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--blue);
+        flex-direction: column;
+        align-items: center;
+        display: none;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .about {
+        flex-direction: column;
+      }
+    }
+    
+    /* Booking Section */
+    .booking {
+      padding: 3rem 2rem;
+      background: var(--white);
+    }
+
+    .booking h2 {
+      text-align: center;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+    }
+
+    form.booking-form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .booking-form button {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .booking-form button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Etieno Salon</h1>
+    <div class="menu-toggle">&#9776;</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Welcome to Etieno Hairdressing Salon</h2>
+    <p>Where beauty meets confidence — experience the perfect hair transformation today!</p>
+  </section>
+
+  <section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="service-list">
+      <div class="service">
+        <h3>Hair Styling</h3>
+         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPbU5QeEJ-vfJuydQTpRmhbOxM_BRllygdKg&s" alt="">
+        <p>Trendy and elegant hairstyles tailored just for you.</p>
+      </div>
+      <div class="service">
+        <h3>Hair Coloring</h3>
+        <img src="https://livetruelondon.com/wp-content/uploads/2022/01/Balayage-hair-tone-platinum-blonde-warm-hair-tone-hair-undertones-cool-undertones-cool-hair-tone-ashy-hair-neutral-blonde-warm-golden-blonde.png" alt="">
+        <p>Professional color treatments that bring out your beauty.</p>
+      </div>
+      <div class="service">
+        <h3>Braiding</h3>
+        <img src="https://image.hotbraids.com/upload/assets/20240724/17218165101943.png" alt="">
+        <p>Neat, stylish, and comfortable braids that last long.</p>
+      </div>
+      <div class="service">
+        <h3>Hair Treatment</h3>
+        <img src="https://beautysouthafrica.com/wp-content/uploads/2023/10/before-and-after.png" alt="">
+        <p>Revive and nourish your hair with our quality care treatments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2>Our Gallery</h2>
+    <div class="gallery-images">
+      <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=800&q=80" alt="Salon work">
+      <img src="https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=800&q=80" alt="Hair styling">
+      <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" alt="Hair color">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" alt="Braiding">
+      <img src="https://salonbizsoftware.com/wp-content/uploads/2019/10/salon_retail.jpg" alt="">
+      <img src="https://media.istockphoto.com/id/1024577076/photo/full-frame-of-professional-hair-dresser-tools-on-white-background.jpg?s=612x612&w=0&k=20&c=3jPM5GII9H9kIeD8wUqgg7BMBqMJGgw7kDnD68ht_8w=" alt="">
+      <img src="https://www.cartrollers.com/wp-content/uploads/2022/10/IMG-20221019-WA00891.jpg" alt="">
+      <img src="https://anjoo.com.ng/public/uploads/all/WLhHN8RyXjV7duz6lDiqwgTWFORKidK0INHWfVNE.jpg" alt="">
+      <img src="https://media.istockphoto.com/id/1214713796/photo/eyelash-extension-procedure.jpg?s=612x612&w=0&k=20&c=xrNNEowvQROgMS9GP6hZRPBuuxOAlcGDYGIgF1exPII=" alt="">
+      <img src="https://www.loveyournails.in/wp-content/uploads/2025/04/Painting-Gel-White-min-1-300x300.jpg" alt="">
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <img src="https://xrsbeautyhair.com/cdn/shop/articles/wig-store.jpg?v=1647236303" alt="">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>At Etieno Hairdressing Salon, we believe that great hair is the key to confidence. Our expert stylists specialize in creating looks that highlight your natural beauty. Whether it's a casual trim or a total transformation, we ensure every client leaves happy and satisfied.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+    <section class="booking" id="booking">
+    <h2>Book an Appointment</h2>
+    <form class="booking-form" id="bookingForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <select id="service" required>
+        <option value="">Select Service</option>
+        <option>Hair Styling</option>
+        <option>Hair Coloring</option>
+        <option>Braiding</option>
+        <option>Hair Treatment</option>
+      </select>
+      <input type="date" id="date" required />
+      <input type="time" id="time" required />
+      <textarea id="note" rows="4" placeholder="Additional Notes"></textarea>
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Etieno Hairdressing Salon | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Toggle mobile menu
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('nav ul');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+      // Booking confirmation
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      
+      alert(`Thank you, ${name}! 🎉\nYour ${service} appointment is booked for ${date} at ${time}.`);
+      bookingForm.reset();
+    });
+
+  </script>
+</body>
+</html>
